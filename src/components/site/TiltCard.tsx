@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +10,7 @@ export function TiltCard({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 200, damping: 20 });
@@ -23,6 +24,7 @@ export function TiltCard({
     <motion.div
       ref={ref}
       onMouseMove={(e) => {
+        if (shouldReduceMotion) return;
         const r = ref.current!.getBoundingClientRect();
         x.set((e.clientX - r.left) / r.width - 0.5);
         y.set((e.clientY - r.top) / r.height - 0.5);
@@ -31,7 +33,7 @@ export function TiltCard({
         x.set(0);
         y.set(0);
       }}
-      style={{ rotateX: rx, rotateY: ry, transformPerspective: 1000 }}
+      style={{ rotateX: shouldReduceMotion ? 0 : rx, rotateY: shouldReduceMotion ? 0 : ry, transformPerspective: 1000 }}
       className={cn(
         "relative group rounded-2xl glass border-gradient overflow-hidden card-hover",
         className,

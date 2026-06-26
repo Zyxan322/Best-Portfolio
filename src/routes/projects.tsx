@@ -5,7 +5,7 @@ import { PageShell } from "@/components/site/PageShell";
 import { PageHero } from "@/components/site/PageHero";
 import { Section, SectionHeader } from "@/components/site/Section";
 import { TiltCard } from "@/components/site/TiltCard";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Bot, BrainCircuit, ChartColumnBig, FileText } from "lucide-react";
 import heroProjects from "@/assets/hero-projects.jpg";
 import imgProgmize from "@/assets/project-progmize.jpg";
 import imgGst from "@/assets/project-gst.jpg";
@@ -27,6 +27,27 @@ const categories = [
   "AI Tools",
 ] as const;
 type Cat = (typeof categories)[number];
+
+const aiProjects = [
+  {
+    t: "AI Resume Analyzer",
+    d: "An intelligent resume screening experience with structured insights and recruiter-friendly summaries.",
+    tag: "AI Tool",
+    icon: BrainCircuit,
+  },
+  {
+    t: "AI PDF Chatbot (RAG)",
+    d: "A retrieval-augmented chat experience for large document sets, enterprise knowledge, and instant answers.",
+    tag: "RAG",
+    icon: FileText,
+  },
+  {
+    t: "AI Data Analyst Dashboard",
+    d: "A premium analytics workspace that turns raw data into conversational insights and visual narratives.",
+    tag: "Analytics",
+    icon: ChartColumnBig,
+  },
+];
 
 const projects: { t: string; c: Exclude<Cat, "All">; d: string; tag: string; img: string }[] = [
   {
@@ -136,6 +157,36 @@ export default function ProjectsPage() {
           title="Projects, surfaces, and shipped products."
           description="Filter by category. Each case study highlights design intent, engineering decisions, and measurable outcomes."
         />
+
+        <div className="mb-12">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full glass border-gradient px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
+            <Bot className="h-3.5 w-3.5" /> Featured AI Projects
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {aiProjects.map((p, i) => {
+              const Icon = p.icon;
+              return (
+                <TiltCard key={p.t} className="p-1.5 h-full">
+                  <div className="rounded-xl bg-gradient-to-br from-[oklch(0.22_0.008_270)] to-[oklch(0.15_0.006_270)] p-5 h-full">
+                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[oklch(0.88_0.10_90)]">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-lg font-semibold">{p.t}</h3>
+                      <span className="rounded-full border border-white/10 px-2 py-0.5 text-[10px] uppercase tracking-widest text-muted-foreground">
+                        {p.tag}
+                      </span>
+                    </div>
+                    <p className="mt-3 text-sm text-muted-foreground">{p.d}</p>
+                    <div className="mt-6 inline-flex items-center gap-2 text-sm text-[oklch(0.88_0.10_90)]">
+                      Concept Preview <ArrowUpRight className="h-4 w-4" />
+                    </div>
+                  </div>
+                </TiltCard>
+              );
+            })}
+          </div>
+        </div>
 
         <div className="flex flex-wrap gap-2 mb-10">
           {categories.map((c) => (

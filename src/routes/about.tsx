@@ -8,12 +8,12 @@ import { Brain, Code2, LineChart, Palette, Rocket, Workflow } from "lucide-react
 import heroAbout from "@/assets/hero-about.jpg";
 
 const disciplines = [
-  { i: Palette, t: "UI/UX Design", d: "Systems-level design across web and mobile surfaces." },
-  { i: Rocket, t: "SaaS Products", d: "End-to-end SaaS launches with activation focus." },
-  { i: Code2, t: "Frontend Development", d: "React, Next.js, TypeScript, motion-rich UI." },
-  { i: LineChart, t: "SEO / AEO / GEO", d: "Technical, semantic, and entity-led discoverability." },
-  { i: Brain, t: "AI Workflow Automation", d: "GPT pipelines, agents, and integrated ops." },
-  { i: Workflow, t: "Social Media Growth", d: "Brand systems and content engines that compound." },
+  { i: Brain, t: "AI & Machine Learning", d: "Applied ML systems, model workflows, and intelligent product features." },
+  { i: Code2, t: "Python Development", d: "FastAPI services, data pipelines, and practical AI tooling." },
+  { i: Rocket, t: "AI SaaS Products", d: "Scalable AI-powered web applications with premium UX." },
+  { i: Palette, t: "Modern Frontend Development", d: "React, Next.js, TypeScript, and motion-rich interfaces." },
+  { i: LineChart, t: "UI/UX Product Design", d: "Conversion-focused product surfaces blending strategy and polish." },
+  { i: Workflow, t: "Performance Optimization", d: "Interactive 3D experiences and optimized user flows at scale." },
 ];
 
 export default function AboutPage() {
@@ -23,7 +23,7 @@ export default function AboutPage() {
         <title>About — Muhammad Zeeshan</title>
         <meta
           name="description"
-          content="About Muhammad Zeeshan: a senior web developer and product designer specializing in SaaS UX, frontend engineering, and AI workflows."
+          content="About Muhammad Zeeshan: an AI & machine learning engineer, Python developer, and frontend product designer building scalable AI-powered web experiences."
         />
         <meta property="og:title" content="About — Muhammad Zeeshan" />
         <meta
@@ -36,7 +36,7 @@ export default function AboutPage() {
         eyebrow="About · Profile"
         words={["About", "Me."]}
         title="About Me."
-        description="Senior web developer and product designer based in Gujranwala, Pakistan. I help founders ship premium SaaS products with cinematic interfaces and AI-augmented workflows."
+        description="AI & machine learning engineer, Python developer, and frontend product designer based in Gujranwala, Pakistan. I build scalable AI-powered web applications with premium UI, polished UX, and performance-first engineering."
         image={heroAbout}
         imageAlt="Abstract obsidian monument with warm gold edges"
         stats={[
@@ -52,8 +52,8 @@ export default function AboutPage() {
       <Section>
         <SectionHeader
           eyebrow="About"
-          title="Designing the surface, engineering the depth."
-          description="I'm Muhammad Zeeshan — a senior web developer and product designer based in Gujranwala, Pakistan. I help founders and teams ship premium SaaS products with cinematic interfaces and AI-augmented workflows."
+          title="Designing intelligent products with premium depth."
+          description="I'm Muhammad Zeeshan — an AI & machine learning engineer, Python developer, and frontend product designer based in Gujranwala, Pakistan. I create AI-powered web applications, interactive 3D experiences, and scalable products that balance technical depth with polished user experience."
         />
 
         <div className="grid lg:grid-cols-12 gap-6">
@@ -64,13 +64,10 @@ export default function AboutPage() {
             className="lg:col-span-7 glass border-gradient rounded-2xl p-8 card-hover relative"
           >
             <p className="text-lg text-muted-foreground leading-relaxed">
-              For over half a decade I've worked at the seam between design and engineering —
-              building product surfaces that feel inevitable, codebases that scale gracefully, and
-              workflows that turn AI from a novelty into a competitive edge.
+              For over half a decade I've worked at the seam between design and engineering — building product surfaces that feel inevitable, codebases that scale gracefully, and AI systems that turn modern tooling into a measurable advantage.
             </p>
             <p className="mt-4 text-muted-foreground leading-relaxed">
-              My work spans SaaS dashboards, brand systems, training platforms, and AI tooling. The
-              throughline is craft: pixel-perfect, performant, and built to ship.
+              My work spans AI SaaS products, frontend platforms, interactive experiences, and product design systems. The throughline is craft: pixel-perfect, performant, and built to ship.
             </p>
 
             <div className="mt-8 grid grid-cols-3 gap-4">
@@ -104,8 +101,8 @@ export default function AboutPage() {
                 {[
                   ["Location", "Gujranwala, Pakistan"],
                   ["Email", "m.zyxan322@gmail.com"],
-                  ["Focus", "SaaS UX · Frontend · AI"],
-                  ["Stack", "Next.js · React · TS · Tailwind"],
+                  ["Focus", "AI/ML · Python · Frontend · UI/UX"],
+                  ["Stack", "Next.js · React · TS · Tailwind · Python"],
                   ["Availability", "Select engagements"],
                 ].map(([k, v]) => (
                   <div key={k} className="flex justify-between border-b border-white/5 pb-2">

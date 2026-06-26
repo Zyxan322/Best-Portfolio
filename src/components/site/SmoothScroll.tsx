@@ -1,14 +1,21 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { useReducedMotion } from "framer-motion";
 
 export function SmoothScroll() {
+  const shouldReduceMotion = useReducedMotion();
+
   useEffect(() => {
+    if (shouldReduceMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.2,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.05,
     });
 
     let rafId: number;
@@ -22,7 +29,7 @@ export function SmoothScroll() {
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, []);
+  }, [shouldReduceMotion]);
 
   return null;
 }

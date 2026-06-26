@@ -8,6 +8,21 @@ import heroExperience from "@/assets/hero-experience.jpg";
 const timeline = [
   {
     co: "Progmize",
+    role: "AI Product Designer & Python Developer",
+    when: "2025 – Present",
+    notes: [
+      "Designed and developed AI-powered SaaS web applications.",
+      "Built AI platforms including image generation tools, AI productivity software and intelligent task management systems.",
+      "Developed responsive frontend interfaces using modern JavaScript frameworks.",
+      "Integrated Python-based AI services and APIs.",
+      "Worked on prompt-driven AI workflows.",
+      "Collaborated with product and engineering teams.",
+      "Optimized AI application performance and user experience.",
+      "Designed scalable AI products with premium UI.",
+    ],
+  },
+  {
+    co: "Progmize",
     role: "IT Product Manager",
     when: "2024 — Present",
     notes: [

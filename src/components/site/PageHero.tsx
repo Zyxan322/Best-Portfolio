@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -29,12 +29,13 @@ export function PageHero({
   ctas = [],
 }: Props) {
   const ref = useRef<HTMLElement>(null);
+  const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
 
-  const yBg = useTransform(scrollYProgress, [0, 1], [0, 180]);
-  const yImg = useTransform(scrollYProgress, [0, 1], [0, -100]);
-  const yText = useTransform(scrollYProgress, [0, 1], [0, -50]);
-  const scaleText = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
+  const yBg = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? 40 : 180]);
+  const yImg = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? -20 : -100]);
+  const yText = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? -10 : -50]);
+  const scaleText = useTransform(scrollYProgress, [0, 1], [1, shouldReduceMotion ? 0.98 : 0.94]);
   const opacityHero = useTransform(scrollYProgress, [0, 0.9], [1, 0.25]);
 
   const mx = useMotionValue(0);
@@ -215,24 +216,24 @@ export function PageHero({
             <motion.div
               initial={{ opacity: 0, scale: 0.9, rotateY: 20 }}
               animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-              transition={{ delay: 0.3, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ delay: 0.3, duration: shouldReduceMotion ? 0.5 : 1.1, ease: [0.22, 1, 0.36, 1] }}
               className="relative aspect-square w-full max-w-md mx-auto"
               style={{ transformStyle: "preserve-3d", perspective: 1200 }}
             >
               <motion.div
                 animate={{ rotate: 360 }}
-                transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
+                transition={{ duration: shouldReduceMotion ? 0 : 50, repeat: shouldReduceMotion ? 0 : Infinity, ease: "linear" }}
                 className="absolute -inset-4 rounded-full border border-white/10"
               />
               <motion.div
                 animate={{ rotate: -360 }}
-                transition={{ duration: 70, repeat: Infinity, ease: "linear" }}
+                transition={{ duration: shouldReduceMotion ? 0 : 70, repeat: shouldReduceMotion ? 0 : Infinity, ease: "linear" }}
                 className="absolute -inset-12 rounded-full border border-dashed border-white/10"
               />
 
               <motion.div
                 animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                transition={{ duration: shouldReduceMotion ? 0 : 6, repeat: shouldReduceMotion ? 0 : Infinity, ease: "easeInOut" }}
                 className="relative h-full w-full"
                 style={{ transformStyle: "preserve-3d" }}
               >

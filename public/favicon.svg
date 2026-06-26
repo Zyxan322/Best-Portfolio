@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Z monogram favicon">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171722" />
+      <stop offset="100%" stop-color="#09090c" />
+    </linearGradient>
+    <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4ca" />
+      <stop offset="35%" stop-color="#f2d06f" />
+      <stop offset="65%" stop-color="#c68b2b" />
+      <stop offset="100%" stop-color="#8c5b16" />
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.3" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#bg)" />
+  <rect x="8" y="8" width="48" height="48" rx="13" fill="none" stroke="#ffffff" stroke-opacity="0.12" />
+
+  <path d="M19 17h26l-18 14h13v4H20l18-14H20v-4Z" fill="url(#metal)" filter="url(#shadow)" />
+  <path d="M19 17h26l-18 14h13v4H20l18-14H20v-4Z" fill="url(#shine)" opacity="0.32" />
+  <path d="M22.5 20.2h18.6l-13.4 10.2h8.6v3.2H22.4l13.4-10.2h-8.6v-3.2Z" fill="none" stroke="#fff8df" stroke-opacity="0.24" stroke-width="1.2" />
+</svg>

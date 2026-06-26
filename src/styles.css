@@ -212,18 +212,18 @@
   .shimmer {
     background: linear-gradient(110deg, transparent 30%, oklch(1 0 0 / 0.08) 50%, transparent 70%);
     background-size: 200% 100%;
-    animation: shimmer 3.5s linear infinite;
+    animation: shimmer 4.8s linear infinite;
   }
   /* Universal hover lift for cards across every section */
   .card-hover {
     transition:
-      transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 500ms ease;
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease;
     will-change: transform;
   }
   .card-hover:hover {
-    transform: translateY(-6px) scale(1.015);
+    transform: translateY(-3px) scale(1.004);
     box-shadow:
       0 24px 60px -24px oklch(0 0 0 / 0.65),
       0 0 0 1px oklch(0.82 0.13 85 / 0.25),
@@ -262,7 +262,7 @@
   }
 }
 .animate-float {
-  animation: float-slow 8s ease-in-out infinite;
+  animation: float-slow 10s ease-in-out infinite;
 }
 
 @keyframes pulse-gold {
@@ -275,5 +275,5 @@
   }
 }
 .pulse-gold {
-  animation: pulse-gold 2.4s ease-out infinite;
+  animation: pulse-gold 3.6s ease-out infinite;
 }
