@@ -33,7 +33,11 @@ export function TiltCard({
         x.set(0);
         y.set(0);
       }}
-      style={{ rotateX: shouldReduceMotion ? 0 : rx, rotateY: shouldReduceMotion ? 0 : ry, transformPerspective: 1000 }}
+      style={{
+        rotateX: shouldReduceMotion ? 0 : rx,
+        rotateY: shouldReduceMotion ? 0 : ry,
+        transformPerspective: 1000,
+      }}
       className={cn(
         "relative group rounded-2xl glass border-gradient overflow-hidden card-hover",
         className,

@@ -1,6 +1,13 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { motion, useScroll, useTransform, useSpring, useMotionValue, useReducedMotion } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useMotionValue,
+  useReducedMotion,
+} from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -208,8 +215,10 @@ function Hero() {
               transition={{ delay: 0.7 }}
               className="mt-6 max-w-xl text-base md:text-lg text-muted-foreground"
             >
-              <span className="text-foreground/90">AI & Machine Learning Engineer</span> | Python Developer | Frontend Developer | AI Product Designer.
-              I build AI-powered SaaS platforms, modern 3D websites, high-performance frontend applications, intelligent web applications, and interactive user experiences.
+              <span className="text-foreground/90">AI & Machine Learning Engineer</span> | Python
+              Developer | Frontend Developer | AI Product Designer. I build AI-powered SaaS
+              platforms, modern 3D websites, high-performance frontend applications, intelligent web
+              applications, and interactive user experiences.
             </motion.p>
 
             <motion.div
@@ -285,24 +294,40 @@ function Hero() {
               {/* rotating rings */}
               <motion.div
                 animate={{ rotate: shouldReduceMotion ? 0 : 360 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 40, repeat: shouldReduceMotion ? 0 : Infinity, ease: "linear" }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 40,
+                  repeat: shouldReduceMotion ? 0 : Infinity,
+                  ease: "linear",
+                }}
                 className="absolute -inset-4 rounded-full border border-white/10"
               />
               <motion.div
                 animate={{ rotate: shouldReduceMotion ? 0 : -360 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 60, repeat: shouldReduceMotion ? 0 : Infinity, ease: "linear" }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 60,
+                  repeat: shouldReduceMotion ? 0 : Infinity,
+                  ease: "linear",
+                }}
                 className="absolute -inset-12 rounded-full border border-dashed border-white/10"
               />
               <motion.div
                 animate={{ rotate: shouldReduceMotion ? 0 : 360 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 90, repeat: shouldReduceMotion ? 0 : Infinity, ease: "linear" }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 90,
+                  repeat: shouldReduceMotion ? 0 : Infinity,
+                  ease: "linear",
+                }}
                 className="absolute -inset-20 rounded-full border border-white/5"
               />
 
               {/* Float wrapper (independent vertical drift) */}
               <motion.div
                 animate={{ y: shouldReduceMotion ? 0 : [0, -12, 0] }}
-                transition={{ duration: shouldReduceMotion ? 0.2 : 6, repeat: shouldReduceMotion ? 0 : Infinity, ease: "easeInOut" }}
+                transition={{
+                  duration: shouldReduceMotion ? 0.2 : 6,
+                  repeat: shouldReduceMotion ? 0 : Infinity,
+                  ease: "easeInOut",
+                }}
                 className="relative h-full w-full"
                 style={{ transformStyle: "preserve-3d" }}
               >
@@ -562,7 +587,8 @@ function YouTubeChannel() {
             Beyond code.
           </h2>
           <p className="mt-4 text-muted-foreground max-w-md">
-            High-quality gaming content and cinematic commentary across AAA titles. Building audience and creative storytelling through premium production.
+            High-quality gaming content and cinematic commentary across AAA titles. Building
+            audience and creative storytelling through premium production.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -580,17 +606,13 @@ function YouTubeChannel() {
               <div className="text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
                 Subscribers
               </div>
-              <div className="mt-2 font-display text-2xl text-metallic">
-                Active
-              </div>
+              <div className="mt-2 font-display text-2xl text-metallic">Active</div>
             </div>
             <div className="rounded-xl glass border-gradient p-4">
               <div className="text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
                 Content
               </div>
-              <div className="mt-2 font-display text-2xl text-metallic">
-                Premium
-              </div>
+              <div className="mt-2 font-display text-2xl text-metallic">Premium</div>
             </div>
           </div>
         </motion.div>
@@ -616,7 +638,7 @@ function YouTubeChannel() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.10_0.005_270)] via-[oklch(0.10_0.005_270)/0.3] to-transparent" />
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 [background:radial-gradient(600px_circle_at_50%_50%,oklch(0.88_0.10_90_/_0.2),transparent_60%)]" />
-                
+
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="h-16 w-16 rounded-full glass border-gradient flex items-center justify-center text-[oklch(0.88_0.10_90)] group-hover:scale-110 transition-transform">
                     <Play className="h-6 w-6 fill-current" />
@@ -632,9 +654,7 @@ function YouTubeChannel() {
                     <div className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
                       Latest Coverage
                     </div>
-                    <div className="font-display text-xl text-metallic mt-1">
-                      Most Anticipated
-                    </div>
+                    <div className="font-display text-xl text-metallic mt-1">Most Anticipated</div>
                   </div>
                 </div>
               </div>
@@ -760,91 +780,267 @@ function FeaturedProjects() {
 
 function StackOrbit() {
   const shouldReduceMotion = useReducedMotion();
+  const [hoveredTag, setHoveredTag] = useState<string | null>(null);
+  const [isCenterHovered, setIsCenterHovered] = useState(false);
+
+  const stackItems = [
+    {
+      name: "NODE",
+      left: "50%",
+      top: "8%",
+      xRange: [-10, 10],
+      yRange: [-8, 8],
+      rotRange: [-2, 2],
+      duration: 8.2,
+    },
+    {
+      name: "OPENAI",
+      left: "18%",
+      top: "22%",
+      xRange: [-12, 14],
+      yRange: [-10, 12],
+      rotRange: [-4, 4],
+      duration: 7.6,
+    },
+    {
+      name: "NODE.JS",
+      left: "28%",
+      top: "28%",
+      xRange: [-14, 10],
+      yRange: [-12, 14],
+      rotRange: [-3, 3],
+      duration: 8.8,
+    },
+    {
+      name: "TAILWIND",
+      left: "34%",
+      top: "42%",
+      xRange: [-10, 12],
+      yRange: [-14, 10],
+      rotRange: [-5, 5],
+      duration: 7.1,
+    },
+    {
+      name: "FRAMER MOTION",
+      left: "56%",
+      top: "35%",
+      xRange: [-12, 12],
+      yRange: [-8, 12],
+      rotRange: [-3, 3],
+      duration: 9.4,
+    },
+    {
+      name: "SUPABASE",
+      left: "62%",
+      top: "20%",
+      xRange: [-15, 10],
+      yRange: [-10, 15],
+      rotRange: [-4, 4],
+      duration: 8.0,
+    },
+    {
+      name: "REACT",
+      left: "66%",
+      top: "68%",
+      xRange: [-10, 10],
+      yRange: [-12, 10],
+      rotRange: [-3, 3],
+      duration: 7.9,
+    },
+    {
+      name: "POSTGRES",
+      left: "74%",
+      top: "74%",
+      xRange: [-12, 12],
+      yRange: [-10, 12],
+      rotRange: [-4, 4],
+      duration: 8.5,
+    },
+    {
+      name: "FIGMA",
+      left: "84%",
+      top: "66%",
+      xRange: [-14, 14],
+      yRange: [-8, 14],
+      rotRange: [-5, 5],
+      duration: 9.1,
+    },
+    {
+      name: "TYPESCRIPT",
+      left: "30%",
+      top: "76%",
+      xRange: [-12, 10],
+      yRange: [-14, 10],
+      rotRange: [-3, 3],
+      duration: 8.3,
+    },
+    {
+      name: "CLOUDFLARE",
+      left: "22%",
+      top: "82%",
+      xRange: [-10, 12],
+      yRange: [-10, 14],
+      rotRange: [-4, 4],
+      duration: 7.4,
+    },
+    {
+      name: "NEXT.JS",
+      left: "50%",
+      top: "92%",
+      xRange: [-10, 10],
+      yRange: [-8, 8],
+      rotRange: [-2, 2],
+      duration: 8.7,
+    },
+    {
+      name: "VITE.JS",
+      left: "16%",
+      top: "94%",
+      xRange: [-8, 10],
+      yRange: [-12, 10],
+      rotRange: [-5, 3],
+      duration: 9.0,
+    },
+  ];
 
   return (
-    <Section>
+    <Section className="overflow-hidden">
       <SectionHeader
         eyebrow="Stack"
-        title="Tech Stack"
+        title="Tools wired for velocity"
+        description="A curated toolchain optimised for premium product work — from pixel to production."
       />
-      <div className="relative mx-auto w-full flex items-center justify-center py-32">
-        {/* 3D Python Logo */}
+
+      <div className="relative mx-auto w-full max-w-[1000px] h-[550px] my-4 md:scale-100 sm:scale-85 scale-75 origin-center select-none">
+        {/* Constellation SVG lines */}
+        <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
+          <defs>
+            <linearGradient id="line-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="rgba(253, 224, 71, 0.1)" />
+              <stop offset="50%" stopColor="rgba(253, 224, 71, 0.85)" />
+              <stop offset="100%" stopColor="rgba(253, 224, 71, 0.1)" />
+            </linearGradient>
+          </defs>
+          {stackItems.map((item) => {
+            const isConnected = hoveredTag === item.name || isCenterHovered;
+            return (
+              <g key={item.name}>
+                {/* Base connector line (very faint default grid-style) */}
+                <line
+                  x1="50%"
+                  y1="60%"
+                  x2={item.left}
+                  y2={item.top}
+                  stroke={isConnected ? "rgba(253, 224, 71, 0.35)" : "rgba(253, 224, 71, 0.05)"}
+                  strokeWidth={isConnected ? "1.5" : "1"}
+                  strokeDasharray={isConnected ? "none" : "3 9"}
+                  className="transition-all duration-500 ease-out"
+                />
+
+                {/* Active dash flow animation when hovered */}
+                {isConnected && !shouldReduceMotion && (
+                  <motion.line
+                    x1="50%"
+                    y1="60%"
+                    x2={item.left}
+                    y2={item.top}
+                    stroke="url(#line-glow)"
+                    strokeWidth="2"
+                    initial={{ strokeDasharray: "15 50", strokeDashoffset: 0 }}
+                    animate={{ strokeDashoffset: -100 }}
+                    transition={{
+                      repeat: Infinity,
+                      duration: 2.5,
+                      ease: "linear",
+                    }}
+                  />
+                )}
+              </g>
+            );
+          })}
+        </svg>
+
+        {/* Ambient background aura behind the center Zap button */}
         <motion.div
-          animate={shouldReduceMotion ? {} : { rotateY: 360, rotateX: [0, 15, 0] }}
-          transition={{
-            rotateY: { duration: 8, repeat: Infinity, ease: "linear" },
-            rotateX: { duration: 4, repeat: Infinity, ease: "easeInOut" },
+          animate={shouldReduceMotion ? {} : { scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute inset-0 flex items-center justify-center pointer-events-none z-0"
+          style={{ left: "50%", top: "60%", transform: "translate(-50%, -50%)" }}
+        >
+          <div className="w-[450px] h-[450px] rounded-full bg-gradient-to-r from-[oklch(0.82_0.13_85)]/10 via-transparent to-[oklch(0.82_0.13_85)]/5 blur-3xl" />
+        </motion.div>
+
+        {/* Central Zap Gravity Well */}
+        <div
+          className="absolute z-10"
+          style={{
+            left: "50%",
+            top: "60%",
+            transform: "translate(-50%, -50%)",
           }}
-          style={{ perspective: 1200 }}
-          className="relative"
         >
-          <svg
-            viewBox="0 0 200 240"
-            className="w-80 h-96 drop-shadow-2xl"
-            style={{
-              filter: "drop-shadow(0 0 60px rgba(100, 150, 255, 0.6))",
-            }}
+          <motion.div
+            className="relative flex items-center justify-center cursor-pointer group"
+            whileHover={{ scale: 1.08 }}
+            onMouseEnter={() => setIsCenterHovered(true)}
+            onMouseLeave={() => setIsCenterHovered(false)}
           >
-            {/* Define gradients */}
-            <defs>
-              <linearGradient id="pythonBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#5B9FFF" />
-                <stop offset="50%" stopColor="#3A6FFF" />
-                <stop offset="100%" stopColor="#1a3a8a" />
-              </linearGradient>
-              <linearGradient id="pythonYellow" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#FFE64D" />
-                <stop offset="50%" stopColor="#FFD700" />
-                <stop offset="100%" stopColor="#D4A500" />
-              </linearGradient>
-              <filter id="pythonShadow">
-                <feDropShadow dx="3" dy="3" stdDeviation="5" floodOpacity="0.4" />
-              </filter>
-            </defs>
+            {/* Glowing active ring */}
+            <div className="absolute w-24 h-24 rounded-full border border-[oklch(0.82_0.13_85)]/10 animate-ping [animation-duration:3s] pointer-events-none" />
 
-            {/* Blue Head/Top Left */}
-            <ellipse cx="70" cy="70" rx="42" ry="48" fill="url(#pythonBlue)" filter="url(#pythonShadow)" />
-            
-            {/* Yellow Body/Bottom Right */}
-            <ellipse cx="110" cy="140" rx="55" ry="65" fill="url(#pythonYellow)" filter="url(#pythonShadow)" />
+            {/* Pulsing glow */}
+            <div className="absolute w-20 h-20 rounded-full border border-[oklch(0.82_0.13_85)]/25 pulse-gold pointer-events-none" />
 
-            {/* Connecting body section (Blue gradient) */}
-            <path
-              d="M 50 90 Q 40 110 45 140 L 70 160 Q 80 165 95 160 L 100 130 Q 95 110 75 100 Z"
-              fill="url(#pythonBlue)"
-              filter="url(#pythonShadow)"
-              opacity="0.9"
-            />
+            {/* Central core button */}
+            <div className="relative w-16 h-16 rounded-full bg-[oklch(0.18_0.006_270)] border border-[oklch(0.82_0.13_85)]/35 shadow-[0_0_35px_rgba(253,224,71,0.2)] flex items-center justify-center group-hover:border-[oklch(0.82_0.13_85)] transition-colors duration-300">
+              <Zap className="w-6 h-6 text-[oklch(0.82_0.13_85)] fill-[oklch(0.82_0.13_85)]/10 group-hover:fill-[oklch(0.82_0.13_85)]/35 transition-all duration-300" />
+            </div>
+          </motion.div>
+        </div>
 
-            {/* Eye (black with shine) */}
-            <circle cx="55" cy="55" r="5" fill="#000" opacity="0.85" />
-            <circle cx="56" cy="53" r="2" fill="#fff" opacity="0.6" />
-            
-            {/* Highlight/Shine on head */}
-            <ellipse cx="80" cy="50" rx="12" ry="20" fill="rgba(255,255,255,0.2)" />
-            
-            {/* Highlight/Shine on body */}
-            <ellipse cx="125" cy="120" rx="18" ry="35" fill="rgba(255,255,255,0.15)" />
+        {/* Floating Tag Cloud */}
+        {stackItems.map((item) => {
+          const isConnected = hoveredTag === item.name || isCenterHovered;
 
-            {/* Subtle tongue/mouth detail */}
-            <path
-              d="M 70 75 Q 75 80 70 82"
-              stroke="rgba(0,0,0,0.3)"
-              strokeWidth="1.5"
-              fill="none"
-              strokeLinecap="round"
-            />
-          </svg>
-        </motion.div>
-
-        {/* Ambient glow effect */}
-        <motion.div
-          animate={shouldReduceMotion ? {} : { scale: [1, 1.3, 1] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute inset-0 flex items-center justify-center pointer-events-none"
-        >
-          <div className="w-96 h-96 rounded-full bg-gradient-to-r from-blue-500/20 via-purple-500/10 to-yellow-500/20 blur-3xl" />
-        </motion.div>
+          return (
+            <motion.div
+              key={item.name}
+              className={`absolute cursor-pointer rounded-full px-4 py-1.5 text-[10px] font-semibold tracking-[0.25em] uppercase select-none border backdrop-blur-md transition-all duration-300 z-10
+                ${
+                  isConnected
+                    ? "border-[oklch(0.82_0.13_85)] text-[oklch(0.82_0.13_85)] bg-[oklch(0.18_0.006_270/0.95)] shadow-[0_0_20px_rgba(253,224,71,0.25)]"
+                    : "border-white/5 bg-[oklch(0.16_0.006_270/0.75)] text-muted-foreground shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+                }`}
+              style={{
+                left: item.left,
+                top: item.top,
+                transform: "translate(-50%, -50%)",
+              }}
+              animate={
+                shouldReduceMotion
+                  ? {}
+                  : {
+                      x: [0, item.xRange[0], item.xRange[1], 0],
+                      y: [0, item.yRange[0], item.yRange[1], 0],
+                      rotate: [0, item.rotRange[0], item.rotRange[1], 0],
+                    }
+              }
+              transition={{
+                duration: item.duration,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              whileHover={{
+                scale: 1.1,
+                zIndex: 30,
+              }}
+              onMouseEnter={() => setHoveredTag(item.name)}
+              onMouseLeave={() => setHoveredTag(null)}
+            >
+              {item.name}
+            </motion.div>
+          );
+        })}
       </div>
     </Section>
   );
@@ -1367,7 +1563,11 @@ function BeyondCode() {
 
         {/* Social reach band — 3D tilted */}
         <motion.div
-          style={{ rotateX: shouldReduceMotion ? 0 : rot, y: shouldReduceMotion ? 0 : yShift, transformStyle: "preserve-3d" }}
+          style={{
+            rotateX: shouldReduceMotion ? 0 : rot,
+            y: shouldReduceMotion ? 0 : yShift,
+            transformStyle: "preserve-3d",
+          }}
           className="relative rounded-3xl glass-strong border-gradient p-8 md:p-10 mb-16 will-change-transform"
         >
           <div

@@ -8,15 +8,24 @@ import { Award } from "lucide-react";
 import heroCerts from "@/assets/hero-certifications.jpg";
 
 const certs = [
-  { t: "Python Essentials 1", o: "Cisco Networking Academy", y: "2024" },
-  { t: "Python Essentials 2", o: "Cisco Networking Academy", y: "2024" },
-  { t: "Machine Learning Specialization", o: "DeepLearning.AI / Coursera", y: "2024" },
-  { t: "Advanced React & Next.js", o: "Vercel Learn", y: "2024" },
-  { t: "Product Design Specialization", o: "CalArts / Coursera", y: "2023" },
-  { t: "SEO Foundations & Technical SEO", o: "SEMrush Academy", y: "2024" },
-  { t: "AI for Product Teams", o: "Reforge", y: "2024" },
-  { t: "Design Systems with Tokens", o: "Frontend Masters", y: "2023" },
-  { t: "Odoo Functional", o: "Odoo Inc.", y: "2022" },
+  { t: "AWS Cloud Practitioner Essentials", o: "Amazon Web Services (AWS)", y: "2025" },
+  {
+    t: "Microsoft Learn Student Ambassador – Python Wizardry Challenge",
+    o: "Microsoft",
+    y: "2025",
+  },
+  { t: "Cisco Python Essentials 1", o: "Cisco Networking Academy", y: "2024" },
+  {
+    t: "PCAP – Certified Associate in Python Programming",
+    o: "Python Institute & Cisco",
+    y: "2025",
+  },
+  { t: "Introduction to Data Science", o: "Cisco Networking Academy", y: "2024" },
+  {
+    t: "Basics of Python Programming for Absolute Beginners Bootcamp",
+    o: "Open Weaver",
+    y: "2024",
+  },
 ];
 
 export default function CertsPage() {
@@ -43,9 +52,9 @@ export default function CertsPage() {
         image={heroCerts}
         imageAlt="Stacked obsidian and gold medallion certifications"
         stats={[
-          { k: "9", v: "Credentials" },
-          { k: "5", v: "Domains" },
-          { k: "2024", v: "Latest" },
+          { k: "6", v: "Credentials" },
+          { k: "3", v: "Domains" },
+          { k: "2025", v: "Latest" },
         ]}
         ctas={[
           { label: "Hire Me", to: "/contact", primary: true },

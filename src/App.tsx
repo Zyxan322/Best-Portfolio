@@ -28,7 +28,7 @@ export default function App() {
         <ScrollProgress />
         <CustomCursor />
         <Navbar />
-        <Suspense fallback={<div className="min-h-screen" />}> 
+        <Suspense fallback={<div className="min-h-screen" />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<AboutPage />} />

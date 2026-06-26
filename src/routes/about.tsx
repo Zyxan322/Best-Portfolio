@@ -8,12 +8,32 @@ import { Brain, Code2, LineChart, Palette, Rocket, Workflow } from "lucide-react
 import heroAbout from "@/assets/hero-about.jpg";
 
 const disciplines = [
-  { i: Brain, t: "AI & Machine Learning", d: "Applied ML systems, model workflows, and intelligent product features." },
-  { i: Code2, t: "Python Development", d: "FastAPI services, data pipelines, and practical AI tooling." },
+  {
+    i: Brain,
+    t: "AI & Machine Learning",
+    d: "Applied ML systems, model workflows, and intelligent product features.",
+  },
+  {
+    i: Code2,
+    t: "Python Development",
+    d: "FastAPI services, data pipelines, and practical AI tooling.",
+  },
   { i: Rocket, t: "AI SaaS Products", d: "Scalable AI-powered web applications with premium UX." },
-  { i: Palette, t: "Modern Frontend Development", d: "React, Next.js, TypeScript, and motion-rich interfaces." },
-  { i: LineChart, t: "UI/UX Product Design", d: "Conversion-focused product surfaces blending strategy and polish." },
-  { i: Workflow, t: "Performance Optimization", d: "Interactive 3D experiences and optimized user flows at scale." },
+  {
+    i: Palette,
+    t: "Modern Frontend Development",
+    d: "React, Next.js, TypeScript, and motion-rich interfaces.",
+  },
+  {
+    i: LineChart,
+    t: "UI/UX Product Design",
+    d: "Conversion-focused product surfaces blending strategy and polish.",
+  },
+  {
+    i: Workflow,
+    t: "Performance Optimization",
+    d: "Interactive 3D experiences and optimized user flows at scale.",
+  },
 ];
 
 export default function AboutPage() {
@@ -64,10 +84,14 @@ export default function AboutPage() {
             className="lg:col-span-7 glass border-gradient rounded-2xl p-8 card-hover relative"
           >
             <p className="text-lg text-muted-foreground leading-relaxed">
-              For over half a decade I've worked at the seam between design and engineering — building product surfaces that feel inevitable, codebases that scale gracefully, and AI systems that turn modern tooling into a measurable advantage.
+              For over half a decade I've worked at the seam between design and engineering —
+              building product surfaces that feel inevitable, codebases that scale gracefully, and
+              AI systems that turn modern tooling into a measurable advantage.
             </p>
             <p className="mt-4 text-muted-foreground leading-relaxed">
-              My work spans AI SaaS products, frontend platforms, interactive experiences, and product design systems. The throughline is craft: pixel-perfect, performant, and built to ship.
+              My work spans AI SaaS products, frontend platforms, interactive experiences, and
+              product design systems. The throughline is craft: pixel-perfect, performant, and built
+              to ship.
             </p>
 
             <div className="mt-8 grid grid-cols-3 gap-4">
