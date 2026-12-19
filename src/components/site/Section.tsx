@@ -33,9 +33,9 @@ export function SectionHeader({
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]"
+          className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-[#B0BBC9]"
         >
-          <span className="h-px w-8 bg-[oklch(0.82_0.13_85)]" /> {eyebrow}
+          <span className="h-px w-8 bg-[#D5DCE5]" /> {eyebrow}
         </motion.div>
       )}
       <motion.h2

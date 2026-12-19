@@ -10,12 +10,12 @@ export function Footer() {
           <div>
             <div className="font-display text-2xl text-metallic">Muhammad Zeeshan</div>
             <p className="mt-3 text-sm text-muted-foreground max-w-sm">
-              Senior Web Developer, Product Designer, and SaaS UX expert crafting cinematic digital
-              products.
+              AI-Powered Product Designer &amp; Frontend Engineer crafting modern digital products,
+              interactive UI, and high-performance web experiences.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-2 text-sm">
-            {["Home", "About", "Projects", "Skills", "Services", "Contact"].map((l) => (
+            {["Home", "About", "Projects", "Skills", "Experience", "Contact"].map((l) => (
               <Link
                 key={l}
                 to={`/${l === "Home" ? "" : l.toLowerCase()}`}
@@ -64,7 +64,7 @@ function SocialLink({
       target="_blank"
       rel="noreferrer"
       aria-label={label}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-lg glass border-gradient hover:text-[oklch(0.88_0.10_90)] hover:-translate-y-0.5 transition-all"
+      className="inline-flex h-10 w-10 items-center justify-center rounded-lg glass border-gradient hover:text-[#B0BBC9] hover:-translate-y-0.5 transition-all"
     >
       {children}
     </a>

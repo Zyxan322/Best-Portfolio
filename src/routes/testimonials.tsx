@@ -76,7 +76,7 @@ export default function TestimonialsPage() {
               transition={{ delay: i * 0.07 }}
             >
               <TiltCard className="p-8 h-full">
-                <Quote className="h-7 w-7 text-[oklch(0.88_0.10_90)] opacity-70" />
+                <Quote className="h-7 w-7 text-[#B0BBC9] opacity-70" />
                 <p className="mt-5 text-lg leading-relaxed text-foreground/90">{q.q}</p>
                 <div className="mt-6 pt-6 border-t border-white/5 flex items-center justify-between">
                   <div>

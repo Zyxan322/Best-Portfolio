@@ -80,13 +80,13 @@ export default function ContactPage() {
               </div>
               <button
                 type="submit"
-                className="group inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold bg-gradient-to-b from-[oklch(0.92_0.10_90)] to-[oklch(0.62_0.12_75)] text-[oklch(0.14_0.005_270)] shadow-[var(--shadow-gold)] hover:brightness-110 transition-all"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold bg-gradient-to-b from-[#D5DCE5] to-[#45566A] text-[oklch(0.14_0.005_270)] shadow-[0_0_32px_-8px_rgba(220, 232, 245,0.55)] hover:brightness-110 transition-all"
               >
                 {sent ? "Message sent" : "Send message"}
                 <Send className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </button>
               {sent && (
-                <div className="text-xs text-[oklch(0.88_0.10_90)]">
+                <div className="text-xs text-[#B0BBC9]">
                   Thanks — I'll reply within 24 hours.
                 </div>
               )}
@@ -127,7 +127,7 @@ export default function ContactPage() {
             />
 
             <div className="glass border-gradient rounded-2xl p-6 mt-2">
-              <div className="text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
+              <div className="text-[10px] uppercase tracking-[0.3em] text-[#B0BBC9]">
                 Response time
               </div>
               <div className="mt-2 text-2xl font-display text-metallic">Under 24 hours</div>
@@ -186,7 +186,7 @@ function Info({
   const Body = (
     <div className="glass border-gradient rounded-2xl p-5 flex items-start gap-4 card-hover relative">
       <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-[oklch(0.30_0.02_80)] to-[oklch(0.18_0.006_270)] inline-flex items-center justify-center border border-white/10 shrink-0">
-        <Icon className="h-4 w-4 text-[oklch(0.88_0.10_90)]" />
+        <Icon className="h-4 w-4 text-[#B0BBC9]" />
       </div>
       <div className="min-w-0">
         <div className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{label}</div>

@@ -102,7 +102,7 @@ export default function SkillsPage() {
                   whileInView={{ width: `${s.v}%` }}
                   viewport={{ once: true }}
                   transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: i * 0.03 }}
-                  className="h-full bg-gradient-to-r from-[oklch(0.88_0.10_90)] via-[oklch(0.78_0.14_80)] to-[oklch(0.55_0.10_75)]"
+                  className="h-full bg-gradient-to-r from-[#B0BBC9] via-[oklch(0.78_0.14_80)] to-[oklch(0.55_0.10_75)]"
                 />
               </div>
             </motion.div>

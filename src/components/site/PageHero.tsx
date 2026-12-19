@@ -89,8 +89,8 @@ export function PageHero({
           className="inline-flex items-center gap-2 rounded-full glass border-gradient px-3 py-1 text-xs uppercase tracking-[0.25em] text-muted-foreground"
         >
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-[oklch(0.82_0.13_85)] opacity-75 animate-ping" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[oklch(0.82_0.13_85)]" />
+            <span className="absolute inline-flex h-full w-full rounded-full bg-[#D5DCE5] opacity-75 animate-ping" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#D5DCE5]" />
           </span>
           {eyebrow}
         </motion.div>
@@ -122,7 +122,7 @@ export function PageHero({
                         initial={{ width: 0 }}
                         animate={{ width: "40%" }}
                         transition={{ delay: 0.9, duration: 1 }}
-                        className="block h-[3px] mt-3 bg-gradient-to-r from-[oklch(0.82_0.13_85)] to-transparent"
+                        className="block h-[3px] mt-3 bg-gradient-to-r from-[#D5DCE5] to-transparent"
                       />
                     )}
                   </motion.span>
@@ -155,8 +155,8 @@ export function PageHero({
                       to={c.to}
                       className={
                         c.primary
-                          ? "group inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold bg-gradient-to-b from-[oklch(0.92_0.10_90)] to-[oklch(0.62_0.12_75)] text-[oklch(0.14_0.005_270)] shadow-[var(--shadow-gold)] hover:brightness-110 transition-all"
-                          : "inline-flex items-center gap-2 rounded-xl glass border-gradient px-5 py-3 text-sm font-medium hover:text-[oklch(0.88_0.10_90)] transition-colors"
+                          ? "group inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold bg-gradient-to-b from-[#D5DCE5] to-[#45566A] text-[oklch(0.14_0.005_270)] shadow-[0_0_32px_-8px_rgba(220, 232, 245,0.55)] hover:brightness-110 transition-all"
+                          : "inline-flex items-center gap-2 rounded-xl glass border-gradient px-5 py-3 text-sm font-medium hover:text-[#B0BBC9] transition-colors"
                       }
                     >
                       {c.icon}
@@ -173,8 +173,8 @@ export function PageHero({
                       rel="noreferrer"
                       className={
                         c.primary
-                          ? "group inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold bg-gradient-to-b from-[oklch(0.92_0.10_90)] to-[oklch(0.62_0.12_75)] text-[oklch(0.14_0.005_270)] shadow-[var(--shadow-gold)] hover:brightness-110 transition-all"
-                          : "inline-flex items-center gap-2 rounded-xl glass border-gradient px-5 py-3 text-sm font-medium hover:text-[oklch(0.88_0.10_90)] transition-colors"
+                          ? "group inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold bg-gradient-to-b from-[#D5DCE5] to-[#45566A] text-[oklch(0.14_0.005_270)] shadow-[0_0_32px_-8px_rgba(220, 232, 245,0.55)] hover:brightness-110 transition-all"
+                          : "inline-flex items-center gap-2 rounded-xl glass border-gradient px-5 py-3 text-sm font-medium hover:text-[#B0BBC9] transition-colors"
                       }
                     >
                       {c.icon}

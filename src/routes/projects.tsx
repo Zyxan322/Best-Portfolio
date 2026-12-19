@@ -8,7 +8,6 @@ import { TiltCard } from "@/components/site/TiltCard";
 import { ArrowUpRight, Bot, BrainCircuit, ChartColumnBig, FileText } from "lucide-react";
 import heroProjects from "@/assets/hero-projects.jpg";
 import imgProgmize from "@/assets/project-progmize.jpg";
-import imgGst from "@/assets/project-gst.jpg";
 import imgSentax from "@/assets/project-sentax.jpg";
 import imgAurum from "@/assets/project-aurum.jpg";
 import imgAi from "@/assets/project-ai.jpg";
@@ -56,13 +55,6 @@ const projects: { t: string; c: Exclude<Cat, "All">; d: string; tag: string; img
     d: "Multi-tenant operations dashboard with role-aware analytics.",
     tag: "Live",
     img: imgProgmize,
-  },
-  {
-    t: "GST International",
-    c: "Web Apps",
-    d: "Cinematic corporate platform with bespoke brand system.",
-    tag: "2024",
-    img: imgGst,
   },
   {
     t: "Sentax LMS",
@@ -159,7 +151,7 @@ export default function ProjectsPage() {
         />
 
         <div className="mb-12">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full glass border-gradient px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full glass border-gradient px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-[#B0BBC9]">
             <Bot className="h-3.5 w-3.5" /> Featured AI Projects
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -168,7 +160,7 @@ export default function ProjectsPage() {
               return (
                 <TiltCard key={p.t} className="p-1.5 h-full">
                   <div className="rounded-xl bg-gradient-to-br from-[oklch(0.22_0.008_270)] to-[oklch(0.15_0.006_270)] p-5 h-full">
-                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[oklch(0.88_0.10_90)]">
+                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#B0BBC9]">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div className="flex items-start justify-between gap-3">
@@ -178,7 +170,7 @@ export default function ProjectsPage() {
                       </span>
                     </div>
                     <p className="mt-3 text-sm text-muted-foreground">{p.d}</p>
-                    <div className="mt-6 inline-flex items-center gap-2 text-sm text-[oklch(0.88_0.10_90)]">
+                    <div className="mt-6 inline-flex items-center gap-2 text-sm text-[#B0BBC9]">
                       Concept Preview <ArrowUpRight className="h-4 w-4" />
                     </div>
                   </div>
@@ -195,7 +187,7 @@ export default function ProjectsPage() {
               onClick={() => setCat(c)}
               className={`relative text-xs uppercase tracking-widest px-4 py-2 rounded-full border transition-colors ${
                 cat === c
-                  ? "border-[oklch(0.82_0.13_85/0.6)] text-[oklch(0.92_0.10_90)] bg-[oklch(0.82_0.13_85/0.08)]"
+                  ? "border-[oklch(0.82_0.13_85/0.6)] text-[#D5DCE5] bg-[oklch(0.82_0.13_85/0.08)]"
                   : "border-white/10 text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -236,7 +228,7 @@ export default function ProjectsPage() {
                   </div>
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="text-lg font-semibold">{p.t}</h3>
-                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-[oklch(0.88_0.10_90)] transition-colors" />
+                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-[#B0BBC9] transition-colors" />
                   </div>
                   <p className="mt-2 text-sm text-muted-foreground">{p.d}</p>
                 </div>

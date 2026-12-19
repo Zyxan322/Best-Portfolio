@@ -77,7 +77,7 @@ export default function CertsPage() {
               transition={{ delay: i * 0.06 }}
             >
               <TiltCard className="p-6 h-full">
-                <Award className="h-6 w-6 text-[oklch(0.88_0.10_90)]" />
+                <Award className="h-6 w-6 text-[#B0BBC9]" />
                 <h3 className="mt-4 text-lg font-semibold leading-snug">{c.t}</h3>
                 <div className="mt-2 text-sm text-muted-foreground">{c.o}</div>
                 <div className="mt-4 text-xs uppercase tracking-[0.3em] text-muted-foreground">

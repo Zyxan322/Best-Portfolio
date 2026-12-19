@@ -118,7 +118,7 @@ export default function AboutPage() {
           >
             <div className="absolute inset-0 grid-bg opacity-60" />
             <div className="relative">
-              <div className="text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
+              <div className="text-[10px] uppercase tracking-[0.3em] text-[#B0BBC9]">
                 Snapshot
               </div>
               <dl className="mt-4 space-y-3 text-sm">
@@ -153,7 +153,7 @@ export default function AboutPage() {
             >
               <TiltCard className="p-6 h-full">
                 <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-[oklch(0.30_0.02_80)] to-[oklch(0.18_0.006_270)] inline-flex items-center justify-center border border-white/10">
-                  <d.i className="h-5 w-5 text-[oklch(0.88_0.10_90)]" />
+                  <d.i className="h-5 w-5 text-[#B0BBC9]" />
                 </div>
                 <h3 className="mt-4 text-lg font-semibold">{d.t}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{d.d}</p>

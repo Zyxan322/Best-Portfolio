@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import {
   motion,
@@ -38,15 +38,15 @@ import {
   Zap,
 } from "lucide-react";
 import { Section, SectionHeader } from "@/components/site/Section";
+import { ProfessionalExperience } from "@/components/site/ProfessionalExperience";
 import { TiltCard } from "@/components/site/TiltCard";
 import { CountUp, SmartCount } from "@/components/site/CountUp";
-import heroPortrait from "@/assets/zeeshan-hero.png";
-import imgProgmize from "@/assets/project-progmize.jpg";
-import imgGst from "@/assets/project-gst.jpg";
-import imgSentax from "@/assets/project-sentax.jpg";
-import imgAi from "@/assets/project-ai.jpg";
-import imgEcom from "@/assets/project-ecom.jpg";
-import imgFitness from "@/assets/project-fitness.jpg";
+import heroPortrait from "@/assets/zeeshan-hero-new.jpg_0f6fd972_2K.png";
+import imgProgmize from "@/assets/project-aurum.jpg";
+import imgSentax from "@/assets/project-helix.jpg";
+import imgAi from "@/assets/project-lumen.jpg";
+import imgEcom from "@/assets/project-pulse.jpg";
+import imgFitness from "@/assets/project-techinn.jpg";
 import imgDiscover from "@/assets/process-discover.jpg";
 import imgDesign from "@/assets/process-design.jpg";
 import imgBuild from "@/assets/process-build.jpg";
@@ -89,8 +89,8 @@ export default function Home() {
       <Marquee />
       <Capabilities />
       <Philosophy />
-      <YouTubeChannel />
       <FeaturedProjects />
+      <ProfessionalExperience />
       <StackOrbit />
       <Workflow />
       <StatsBand />
@@ -116,7 +116,6 @@ function Hero() {
   });
 
   // Parallax depth
-  const yBg = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? 40 : 200]);
   const yPortrait = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? -25 : -120]);
   const yText = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? -15 : -60]);
   const scaleText = useTransform(scrollYProgress, [0, 1], [1, shouldReduceMotion ? 0.98 : 0.92]);
@@ -134,17 +133,14 @@ function Hero() {
   return (
     <section
       ref={ref}
-      className="relative min-h-[100svh] pt-28 overflow-hidden noise"
+      className="relative min-h-[100svh] bg-[#080B10] pt-28 overflow-hidden noise"
       style={{ perspective: 1400 }}
     >
-      <motion.div style={{ y: yBg }} className="absolute inset-0 grid-bg pointer-events-none" />
-      <div className="absolute inset-0 [background:var(--gradient-radial-spot)] pointer-events-none" />
-
       <motion.div
         aria-hidden
         className="absolute -top-32 -left-20 h-[28rem] w-[28rem] rounded-full blur-3xl opacity-30 animate-float"
         style={{
-          background: "radial-gradient(circle, oklch(0.55 0.06 80) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(69, 86, 106, 0.18) 0%, transparent 70%)",
         }}
       />
       <motion.div
@@ -158,84 +154,98 @@ function Hero() {
 
       <motion.div
         style={{ opacity: opacityHero }}
-        className="relative mx-auto max-w-7xl px-4 pt-10 pb-24"
+        className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-6 min-h-[82vh] flex flex-col justify-between"
       >
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="inline-flex items-center gap-2 rounded-full glass border-gradient px-3 py-1 text-xs uppercase tracking-[0.25em] text-muted-foreground"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-[oklch(0.82_0.13_85)] opacity-75 animate-ping" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[oklch(0.82_0.13_85)]" />
+        {/* Top minimalist editorial metadata */}
+        <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 text-[11px] uppercase tracking-[0.28em] text-[#B0BBC9]">
+          <span className="inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#D5DCE5]" />
+            AI-Powered Product Designer &amp; Developer
           </span>
-          Available for select engagements · 2026
-        </motion.div>
+          <span className="hidden sm:inline text-[#8298B2]">
+            Based in Pakistan � Available for Select Work
+          </span>
+        </div>
 
-        <div className="mt-8 grid lg:grid-cols-12 gap-10 items-center">
-          {/* Text column */}
-          <motion.div style={{ y: yText, scale: scaleText }} className="lg:col-span-7">
+        {/* Centerpiece: Large Cinematic Portrait + Editorial Typography Overlay */}
+        <div className="relative my-2 flex-1 flex flex-col items-center justify-end min-h-[420px] md:min-h-[480px]">
+          {/* Center-black + surrounding atmospheric clouds */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10"
+            style={{
+              background:
+                "radial-gradient(ellipse 55% 60% at 50% 45%, #050609 0%, rgba(8, 11, 16, 0.45) 55%, transparent 85%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-[27%] z-0 -translate-y-1/2 whitespace-nowrap text-center font-display text-[clamp(3rem,15.5vw,11rem)] font-bold leading-none tracking-[0.07em] text-[#D5DCE5]/12 sm:top-[42%] sm:text-[clamp(6rem,15vw,11rem)] sm:text-[#D5DCE5]/10"
+          >
+            PORTFOLIO
+          </div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            style={{ y: yPortrait }}
+            className="relative z-10 w-full max-w-[300px] sm:max-w-[340px] md:max-w-[400px] aspect-[4/5] mx-auto"
+          >
+            <img
+              src={heroPortrait}
+              alt="Muhammad Zeeshan � AI-Powered Product Designer & Developer"
+              className="h-full w-full object-cover object-top [filter:brightness(1.12)_contrast(1.06)_saturate(1.05)]"
+              fetchPriority="high"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#080B10]/75 via-transparent to-transparent"
+            />
+          </motion.div>
+
+          {/* Editorial Headline & Copy overlapping lower third */}
+          <motion.div
+            style={{ y: yText, scale: scaleText }}
+            className="relative z-20 -mt-20 sm:-mt-24 md:-mt-24 text-center max-w-4xl mx-auto px-2"
+          >
             <motion.h1
-              initial="hidden"
-              animate="show"
-              variants={{
-                hidden: {},
-                show: { transition: { staggerChildren: 0.08 } },
-              }}
-              className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-semibold tracking-tight leading-[0.95] text-[#F8FAFC] drop-shadow-[0_10px_30px_rgba(17,25,35,0.85)]"
             >
-              {["Muhammad", "Zeeshan"].map((w, i) => (
-                <motion.span
-                  key={w}
-                  variants={{
-                    hidden: { y: 80, opacity: 0, rotateX: -40 },
-                    show: { y: 0, opacity: 1, rotateX: 0 },
-                  }}
-                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                  className="block text-metallic"
-                  style={{ transformPerspective: 800 }}
-                >
-                  {w}
-                  {i === 1 && (
-                    <motion.span
-                      initial={{ width: 0 }}
-                      animate={{ width: "40%" }}
-                      transition={{ delay: 0.9, duration: 1 }}
-                      className="block h-[3px] mt-3 bg-gradient-to-r from-[oklch(0.82_0.13_85)] to-transparent"
-                    />
-                  )}
-                </motion.span>
-              ))}
+              Muhammad Zeeshan
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7 }}
-              className="mt-6 max-w-xl text-base md:text-lg text-muted-foreground"
+              transition={{ duration: 0.75, delay: 0.35 }}
+              className="mt-5 max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-[#D5DCE5] leading-relaxed"
             >
-              <span className="text-foreground/90">AI & Machine Learning Engineer</span> | Python
-              Developer | Frontend Developer | AI Product Designer. I build AI-powered SaaS
-              platforms, modern 3D websites, high-performance frontend applications, intelligent web
-              applications, and interactive user experiences.
+              I design and build modern digital experiences, combining product thinking,
+              thoughtful UI/UX, frontend engineering, and AI-powered development.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.85 }}
-              className="mt-8 flex flex-wrap items-center gap-3"
+              transition={{ duration: 0.75, delay: 0.5 }}
+              className="mt-7 flex flex-wrap items-center justify-center gap-3"
             >
-              <a
-                href="https://www.behance.net/zyxan_official"
-                target="_blank"
-                rel="noreferrer"
-                className="group inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold bg-gradient-to-b from-[oklch(0.92_0.10_90)] to-[oklch(0.62_0.12_75)] text-[oklch(0.14_0.005_270)] shadow-[var(--shadow-gold)] hover:brightness-110 transition-all"
+              <Link
+                to="/projects"
+                className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-3 text-sm font-semibold tracking-tight bg-gradient-to-b from-[#45566A] to-[#263342] text-[#F8FAFC] border border-[rgba(220,232,245,0.28)] shadow-[0_8px_28px_-8px_rgba(17,25,35,0.85),inset_0_1px_0_rgba(255,255,255,0.22)] hover:border-[rgba(220,232,245,0.5)] hover:-translate-y-0.5 transition-all"
               >
-                Behance Projects
+                Explore My Work
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </a>
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold bg-white/[0.055] text-[#F8FAFC] border border-[rgba(220,232,245,0.14)] backdrop-blur-md hover:border-[rgba(220,232,245,0.35)] hover:bg-white/[0.09] hover:-translate-y-0.5 transition-all"
+              >
+                Let&apos;s Connect
+              </Link>
               <IconLink href="https://github.com/zyxan322" label="GitHub">
                 <Github className="h-4 w-4" />
               </IconLink>
@@ -246,152 +256,15 @@ function Hero() {
                 <Mail className="h-4 w-4" />
               </IconLink>
             </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.2 }}
-              className="mt-12 grid grid-cols-3 max-w-md gap-6 text-sm"
-            >
-              {[
-                { k: "5+", v: "Years" },
-                { k: "40+", v: "Projects" },
-                { k: "12+", v: "SaaS Products" },
-              ].map((s) => (
-                <div key={s.v}>
-                  <div className="font-display text-3xl text-metallic">
-                    <SmartCount value={s.k} />
-                  </div>
-                  <div className="text-muted-foreground text-xs uppercase tracking-widest mt-1">
-                    {s.v}
-                  </div>
-                </div>
-              ))}
-            </motion.div>
           </motion.div>
+        </div>
 
-          {/* 3D portrait */}
-          <motion.div
-            style={{ y: yPortrait }}
-            className="lg:col-span-5"
-            onMouseMove={(e) => {
-              const r = (e.currentTarget as HTMLDivElement).getBoundingClientRect();
-              mx.set((e.clientX - r.left) / r.width - 0.5);
-              my.set((e.clientY - r.top) / r.height - 0.5);
-            }}
-            onMouseLeave={() => {
-              mx.set(0);
-              my.set(0);
-            }}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, rotateY: 20 }}
-              animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-              transition={{ delay: 0.3, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative aspect-square w-full max-w-md mx-auto"
-              style={{ transformStyle: "preserve-3d", perspective: 1200 }}
-            >
-              {/* rotating rings */}
-              <motion.div
-                animate={{ rotate: shouldReduceMotion ? 0 : 360 }}
-                transition={{
-                  duration: shouldReduceMotion ? 0 : 40,
-                  repeat: shouldReduceMotion ? 0 : Infinity,
-                  ease: "linear",
-                }}
-                className="absolute -inset-4 rounded-full border border-white/10"
-              />
-              <motion.div
-                animate={{ rotate: shouldReduceMotion ? 0 : -360 }}
-                transition={{
-                  duration: shouldReduceMotion ? 0 : 60,
-                  repeat: shouldReduceMotion ? 0 : Infinity,
-                  ease: "linear",
-                }}
-                className="absolute -inset-12 rounded-full border border-dashed border-white/10"
-              />
-              <motion.div
-                animate={{ rotate: shouldReduceMotion ? 0 : 360 }}
-                transition={{
-                  duration: shouldReduceMotion ? 0 : 90,
-                  repeat: shouldReduceMotion ? 0 : Infinity,
-                  ease: "linear",
-                }}
-                className="absolute -inset-20 rounded-full border border-white/5"
-              />
-
-              {/* Float wrapper (independent vertical drift) */}
-              <motion.div
-                animate={{ y: shouldReduceMotion ? 0 : [0, -12, 0] }}
-                transition={{
-                  duration: shouldReduceMotion ? 0.2 : 6,
-                  repeat: shouldReduceMotion ? 0 : Infinity,
-                  ease: "easeInOut",
-                }}
-                className="relative h-full w-full"
-                style={{ transformStyle: "preserve-3d" }}
-              >
-                {/* Portrait card with 3D tilt (mouse driven) */}
-                <motion.div
-                  style={{
-                    rotateX,
-                    rotateY,
-                    x: tShift,
-                    transformStyle: "preserve-3d",
-                  }}
-                  className="relative h-full w-full rounded-[2rem] overflow-hidden glass-strong border-gradient shadow-[var(--shadow-elevated)] will-change-transform"
-                >
-                  {/* gradient halo */}
-                  <div
-                    aria-hidden
-                    className="absolute -inset-1 rounded-[2rem] opacity-70 blur-2xl"
-                    style={{
-                      background:
-                        "conic-gradient(from 120deg, oklch(0.55 0.01 270 / 0.35), transparent 30%, oklch(0.30 0.008 265 / 0.35) 60%, transparent 80%, oklch(0.55 0.01 270 / 0.35))",
-                    }}
-                  />
-
-                  <div className="absolute inset-0">
-                    <img
-                      src={heroPortrait}
-                      alt="Muhammad Zeeshan — AI & Machine Learning Engineer | Frontend Developer"
-                      width={1024}
-                      height={1024}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-center scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.10_0.005_270)] via-transparent to-transparent" />
-                    <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-[oklch(0.14_0.005_270)/0.6]" />
-                  </div>
-
-                  {/* corner HUD */}
-                  <div className="absolute top-4 left-4 text-[10px] uppercase tracking-[0.35em] text-[oklch(0.88_0.10_90)] flex items-center gap-2">
-                    <Flame className="h-3.5 w-3.5" /> MZ // 2026
-                  </div>
-                  <div className="absolute top-4 right-4 text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                    ID · 001
-                  </div>
-                  <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
-                    <div>
-                      <div className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                        Operator
-                      </div>
-                      <div className="font-display text-2xl text-metallic mt-1">Zeeshan</div>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                        Status
-                      </div>
-                      <div className="mt-1 inline-flex items-center gap-1.5 text-xs">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[oklch(0.82_0.13_85)] pulse-gold" />
-                        Online
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </motion.div>
-
+        {/* Bottom editorial bar */}
+        <div className="relative z-20 mt-6 flex items-center justify-between text-[11px] uppercase tracking-[0.26em] text-[#8298B2]">
+          <span>Scroll to explore</span>
+          <span>5+ Years � 40+ Projects</span>
+        </div>
+      </motion.div>
               {/* floating chips - extra depth */}
               {[
                 { t: "Next.js", x: "-6%", y: "8%", d: 0, z: 60 },
@@ -425,20 +298,16 @@ function Hero() {
                   {c.t}
                 </motion.div>
               ))}
-            </motion.div>
-          </motion.div>
-        </div>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.6 }}
-          className="mt-16 flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-muted-foreground"
+          className="mt-8 mb-4 flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-muted-foreground"
         >
           <MousePointer2 className="h-4 w-4 animate-bounce" />
           Scroll to explore
         </motion.div>
-      </motion.div>
     </section>
   );
 }
@@ -458,7 +327,7 @@ function IconLink({
       target="_blank"
       rel="noreferrer"
       aria-label={label}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-xl glass border-gradient hover:text-[oklch(0.88_0.10_90)] hover:-translate-y-0.5 transition-all"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-xl glass border-gradient hover:text-[#B0BBC9] hover:-translate-y-0.5 transition-all"
     >
       {children}
     </a>
@@ -479,8 +348,8 @@ function Marquee() {
     "SaaS UX",
     "Product Design",
     "AI Workflows",
-    "SEO",
-    "Odoo",
+    "Supabase",
+    "Firebase",
   ];
   return (
     <div className="relative border-y border-white/5 py-6 overflow-hidden">
@@ -494,7 +363,7 @@ function Marquee() {
             className="text-sm uppercase tracking-[0.3em] text-muted-foreground inline-flex items-center gap-12"
           >
             {t}
-            <span className="h-1 w-1 rounded-full bg-[oklch(0.82_0.13_85)]" />
+            <span className="h-1 w-1 rounded-full bg-[#D5DCE5]" />
           </span>
         ))}
       </div>
@@ -549,10 +418,10 @@ function Capabilities() {
           >
             <TiltCard className="p-6 h-full">
               <div className="flex items-start justify-between">
-                <div className="h-10 w-10 rounded-lg glass border-gradient inline-flex items-center justify-center text-[oklch(0.88_0.10_90)]">
+                <div className="h-10 w-10 rounded-lg glass border-gradient inline-flex items-center justify-center text-[#B0BBC9]">
                   <c.icon className="h-5 w-5" />
                 </div>
-                <div className="text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
+                <div className="text-[10px] uppercase tracking-[0.3em] text-[#B0BBC9]">
                   0{i + 1}
                 </div>
               </div>
@@ -580,7 +449,7 @@ function YouTubeChannel() {
           viewport={{ once: true }}
           className="lg:col-span-5"
         >
-          <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
+          <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-[#B0BBC9]">
             <Gamepad2 className="h-3.5 w-3.5" /> YouTube · Gaming Content
           </div>
           <h2 className="mt-4 font-display text-4xl md:text-6xl text-metallic leading-tight">
@@ -595,7 +464,7 @@ function YouTubeChannel() {
               href="https://www.youtube.com/@zyxan_official_"
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold bg-gradient-to-b from-[oklch(0.92_0.10_90)] to-[oklch(0.62_0.12_75)] text-[oklch(0.14_0.005_270)] shadow-[var(--shadow-gold)] hover:brightness-110 transition-all"
+              className="group inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold bg-gradient-to-b from-[#D5DCE5] to-[#45566A] text-[oklch(0.14_0.005_270)] shadow-[0_0_32px_-8px_rgba(220, 232, 245,0.55)] hover:brightness-110 transition-all"
             >
               Subscribe on YouTube
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -603,13 +472,13 @@ function YouTubeChannel() {
           </div>
           <div className="mt-10 grid grid-cols-2 gap-4">
             <div className="rounded-xl glass border-gradient p-4">
-              <div className="text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
+              <div className="text-[10px] uppercase tracking-[0.3em] text-[#B0BBC9]">
                 Subscribers
               </div>
               <div className="mt-2 font-display text-2xl text-metallic">Active</div>
             </div>
             <div className="rounded-xl glass border-gradient p-4">
-              <div className="text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
+              <div className="text-[10px] uppercase tracking-[0.3em] text-[#B0BBC9]">
                 Content
               </div>
               <div className="mt-2 font-display text-2xl text-metallic">Premium</div>
@@ -640,12 +509,12 @@ function YouTubeChannel() {
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 [background:radial-gradient(600px_circle_at_50%_50%,oklch(0.88_0.10_90_/_0.2),transparent_60%)]" />
 
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="h-16 w-16 rounded-full glass border-gradient flex items-center justify-center text-[oklch(0.88_0.10_90)] group-hover:scale-110 transition-transform">
+                  <div className="h-16 w-16 rounded-full glass border-gradient flex items-center justify-center text-[#B0BBC9] group-hover:scale-110 transition-transform">
                     <Play className="h-6 w-6 fill-current" />
                   </div>
                 </div>
 
-                <div className="absolute top-4 right-4 text-[10px] uppercase tracking-widest glass rounded-full px-3 py-1.5 text-[oklch(0.88_0.10_90)]">
+                <div className="absolute top-4 right-4 text-[10px] uppercase tracking-widest glass rounded-full px-3 py-1.5 text-[#B0BBC9]">
                   GTA VI
                 </div>
 
@@ -680,12 +549,6 @@ function FeaturedProjects() {
       tag: "Featured",
     },
     {
-      t: "GST International",
-      c: "Web App · Branding",
-      d: "Corporate platform with cinematic brand storytelling.",
-      img: imgGst,
-    },
-    {
       t: "Sentax LMS",
       c: "UI/UX · Web App",
       d: "Training institute platform with adaptive learning flows.",
@@ -713,8 +576,8 @@ function FeaturedProjects() {
   return (
     <Section>
       <SectionHeader
-        eyebrow="Selected work"
-        title="Recent launches"
+        eyebrow="Completed Work"
+        title="Completed Projects"
         description="A curated slice of recent product surfaces. Visit the projects page for the full archive."
       />
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -739,10 +602,10 @@ function FeaturedProjects() {
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.10_0.005_270)] via-transparent to-transparent opacity-90" />
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 [background:radial-gradient(400px_circle_at_50%_50%,oklch(0.82_0.13_85_/_0.18),transparent_60%)]" />
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 [background:radial-gradient(400px_circle_at_50%_50%,rgba(220,232,245,0.18),transparent_60%)]" />
                   {p.tag && (
                     <div className="absolute top-3 right-3 text-[9px] uppercase tracking-[0.3em] glass border-gradient rounded-full px-2 py-1">
-                      <Star className="h-3 w-3 inline mr-1 -mt-0.5 text-[oklch(0.88_0.10_90)]" />
+                      <Star className="h-3 w-3 inline mr-1 -mt-0.5 text-[#B0BBC9]" />
                       {p.tag}
                     </div>
                   )}
@@ -753,7 +616,7 @@ function FeaturedProjects() {
                 <div className="p-3">
                   <h3 className="text-xl font-semibold">{p.t}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{p.d}</p>
-                  <div className="mt-4 inline-flex items-center gap-1 text-xs text-[oklch(0.88_0.10_90)] uppercase tracking-widest">
+                  <div className="mt-4 inline-flex items-center gap-1 text-xs text-[#B0BBC9] uppercase tracking-widest">
                     Case study <ArrowRight className="h-3 w-3" />
                   </div>
                 </div>
@@ -916,9 +779,9 @@ function StackOrbit() {
         <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
           <defs>
             <linearGradient id="line-glow" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="rgba(253, 224, 71, 0.1)" />
-              <stop offset="50%" stopColor="rgba(253, 224, 71, 0.85)" />
-              <stop offset="100%" stopColor="rgba(253, 224, 71, 0.1)" />
+              <stop offset="0%" stopColor="rgba(248, 250, 252, 0.1)" />
+              <stop offset="50%" stopColor="rgba(248, 250, 252, 0.85)" />
+              <stop offset="100%" stopColor="rgba(248, 250, 252, 0.1)" />
             </linearGradient>
           </defs>
           {stackItems.map((item) => {
@@ -931,7 +794,7 @@ function StackOrbit() {
                   y1="60%"
                   x2={item.left}
                   y2={item.top}
-                  stroke={isConnected ? "rgba(253, 224, 71, 0.35)" : "rgba(253, 224, 71, 0.05)"}
+                  stroke={isConnected ? "rgba(248, 250, 252, 0.35)" : "rgba(248, 250, 252, 0.05)"}
                   strokeWidth={isConnected ? "1.5" : "1"}
                   strokeDasharray={isConnected ? "none" : "3 9"}
                   className="transition-all duration-500 ease-out"
@@ -967,7 +830,7 @@ function StackOrbit() {
           className="absolute inset-0 flex items-center justify-center pointer-events-none z-0"
           style={{ left: "50%", top: "60%", transform: "translate(-50%, -50%)" }}
         >
-          <div className="w-[450px] h-[450px] rounded-full bg-gradient-to-r from-[oklch(0.82_0.13_85)]/10 via-transparent to-[oklch(0.82_0.13_85)]/5 blur-3xl" />
+          <div className="w-[450px] h-[450px] rounded-full bg-gradient-to-r from-[#D5DCE5]/10 via-transparent to-[#D5DCE5]/5 blur-3xl" />
         </motion.div>
 
         {/* Central Zap Gravity Well */}
@@ -986,14 +849,14 @@ function StackOrbit() {
             onMouseLeave={() => setIsCenterHovered(false)}
           >
             {/* Glowing active ring */}
-            <div className="absolute w-24 h-24 rounded-full border border-[oklch(0.82_0.13_85)]/10 animate-ping [animation-duration:3s] pointer-events-none" />
+            <div className="absolute w-24 h-24 rounded-full border border-[#D5DCE5]/10 animate-ping [animation-duration:3s] pointer-events-none" />
 
             {/* Pulsing glow */}
-            <div className="absolute w-20 h-20 rounded-full border border-[oklch(0.82_0.13_85)]/25 pulse-gold pointer-events-none" />
+            <div className="absolute w-20 h-20 rounded-full border border-[#D5DCE5]/25 pulse-gold pointer-events-none" />
 
             {/* Central core button */}
-            <div className="relative w-16 h-16 rounded-full bg-[oklch(0.18_0.006_270)] border border-[oklch(0.82_0.13_85)]/35 shadow-[0_0_35px_rgba(253,224,71,0.2)] flex items-center justify-center group-hover:border-[oklch(0.82_0.13_85)] transition-colors duration-300">
-              <Zap className="w-6 h-6 text-[oklch(0.82_0.13_85)] fill-[oklch(0.82_0.13_85)]/10 group-hover:fill-[oklch(0.82_0.13_85)]/35 transition-all duration-300" />
+            <div className="relative w-16 h-16 rounded-full bg-[oklch(0.18_0.006_270)] border border-[#D5DCE5]/35 shadow-[0_0_35px_rgba(248, 250, 252,0.2)] flex items-center justify-center group-hover:border-[#D5DCE5] transition-colors duration-300">
+              <Zap className="w-6 h-6 text-[#D5DCE5] fill-[#D5DCE5]/10 group-hover:fill-[#D5DCE5]/35 transition-all duration-300" />
             </div>
           </motion.div>
         </div>
@@ -1008,7 +871,7 @@ function StackOrbit() {
               className={`absolute cursor-pointer rounded-full px-4 py-1.5 text-[10px] font-semibold tracking-[0.25em] uppercase select-none border backdrop-blur-md transition-all duration-300 z-10
                 ${
                   isConnected
-                    ? "border-[oklch(0.82_0.13_85)] text-[oklch(0.82_0.13_85)] bg-[oklch(0.18_0.006_270/0.95)] shadow-[0_0_20px_rgba(253,224,71,0.25)]"
+                    ? "border-[#D5DCE5] text-[#D5DCE5] bg-[oklch(0.18_0.006_270/0.95)] shadow-[0_0_20px_rgba(248, 250, 252,0.25)]"
                     : "border-white/5 bg-[oklch(0.16_0.006_270/0.75)] text-muted-foreground shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
                 }`}
               style={{
@@ -1085,7 +948,7 @@ function StatsBand() {
             >
               <div className="font-display text-5xl md:text-7xl text-metallic">
                 <CountUp to={parseFloat(s.k)} duration={2.4} />
-                <span className="text-[oklch(0.88_0.10_90)]">{s.s}</span>
+                <span className="text-[#B0BBC9]">{s.s}</span>
               </div>
               <div className="mt-3 text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
                 {s.v}
@@ -1112,7 +975,7 @@ function TestimonialPreview() {
           viewport={{ once: true }}
           className="lg:col-span-5"
         >
-          <div className="text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
+          <div className="text-[10px] uppercase tracking-[0.3em] text-[#B0BBC9]">
             Trusted by founders
           </div>
           <h2 className="mt-3 font-display text-4xl md:text-5xl text-metallic">
@@ -1137,7 +1000,7 @@ function TestimonialPreview() {
           className="lg:col-span-7"
         >
           <TiltCard className="p-10">
-            <Quote className="h-10 w-10 text-[oklch(0.88_0.10_90)]" />
+            <Quote className="h-10 w-10 text-[#B0BBC9]" />
             <p className="mt-6 text-xl md:text-2xl leading-relaxed text-foreground/90">
               Zeeshan ships at a velocity that doesn't compromise craft. The motion, the type, the
               systems thinking — every detail is dialed. He didn't just build our SaaS, he set its
@@ -1145,7 +1008,7 @@ function TestimonialPreview() {
             </p>
             <div className="mt-8 flex items-center gap-4">
               <div className="h-12 w-12 rounded-full bg-gradient-to-br from-[oklch(0.30_0.01_270)] to-[oklch(0.16_0.006_270)] border border-white/10 flex items-center justify-center">
-                <Award className="h-5 w-5 text-[oklch(0.88_0.10_90)]" />
+                <Award className="h-5 w-5 text-[#B0BBC9]" />
               </div>
               <div>
                 <div className="font-semibold">A. Khan</div>
@@ -1186,7 +1049,7 @@ function CTA() {
         <div className="relative mt-8 flex justify-center gap-3 flex-wrap">
           <Link
             to="/contact"
-            className="rounded-xl px-5 py-3 text-sm font-semibold bg-gradient-to-b from-[oklch(0.92_0.10_90)] to-[oklch(0.62_0.12_75)] text-[oklch(0.14_0.005_270)] shadow-[var(--shadow-gold)] hover:brightness-110"
+            className="rounded-xl px-5 py-3 text-sm font-semibold bg-gradient-to-b from-[#D5DCE5] to-[#45566A] text-[oklch(0.14_0.005_270)] shadow-[0_0_32px_-8px_rgba(220, 232, 245,0.55)] hover:brightness-110"
           >
             Contact Me
           </Link>
@@ -1259,13 +1122,13 @@ function Philosophy() {
             transition={{ delay: i * 0.08, duration: 0.7 }}
             className="relative overflow-hidden rounded-2xl glass border-gradient p-6 group card-hover"
           >
-            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-20 blur-3xl bg-[oklch(0.88_0.10_90)] group-hover:opacity-40 transition-opacity" />
+            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-20 blur-3xl bg-[#B0BBC9] group-hover:opacity-40 transition-opacity" />
             <div className="flex items-start gap-4">
-              <div className="h-11 w-11 rounded-lg glass-strong border-gradient inline-flex items-center justify-center text-[oklch(0.88_0.10_90)]">
+              <div className="h-11 w-11 rounded-lg glass-strong border-gradient inline-flex items-center justify-center text-[#B0BBC9]">
                 <p.icon className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
+                <div className="text-[10px] uppercase tracking-[0.3em] text-[#B0BBC9]">
                   Principle 0{i + 1}
                 </div>
                 <h3 className="mt-2 text-xl font-semibold">{p.t}</h3>
@@ -1309,7 +1172,7 @@ function Workflow() {
       style={{ perspective: 1600 }}
     >
       <div className="mx-auto max-w-7xl px-4 mb-12">
-        <div className="text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
+        <div className="text-[10px] uppercase tracking-[0.3em] text-[#B0BBC9]">
           End-to-end workflow
         </div>
         <h2 className="mt-3 font-display text-4xl md:text-6xl text-metallic max-w-3xl">
@@ -1338,15 +1201,15 @@ function Workflow() {
             <div className="absolute inset-0 [background:var(--gradient-metallic)] opacity-15 mix-blend-overlay" />
             <div className="absolute -inset-px rounded-3xl pointer-events-none opacity-40 [background:radial-gradient(400px_circle_at_30%_0%,oklch(0.55_0.01_270_/_0.35),transparent_60%)]" />
             <div className="relative p-7 flex items-center justify-between">
-              <div className="font-mono text-xs text-[oklch(0.88_0.10_90)] tracking-widest">
+              <div className="font-mono text-xs text-[#B0BBC9] tracking-widest">
                 Step {String(i + 1).padStart(2, "0")}
               </div>
-              <c.icon className="h-5 w-5 text-[oklch(0.88_0.10_90)]" />
+              <c.icon className="h-5 w-5 text-[#B0BBC9]" />
             </div>
             <div className="relative p-7">
               <h3 className="font-display text-4xl text-metallic">{c.t}</h3>
               <p className="mt-3 text-sm text-muted-foreground">{c.d}</p>
-              <div className="mt-6 h-px w-16 bg-gradient-to-r from-[oklch(0.82_0.13_85)] to-transparent" />
+              <div className="mt-6 h-px w-16 bg-gradient-to-r from-[#D5DCE5] to-transparent" />
             </div>
           </div>
         ))}
@@ -1397,12 +1260,12 @@ function Journal() {
           >
             <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity [background:radial-gradient(400px_circle_at_50%_0%,oklch(0.55_0.01_270_/_0.25),transparent_60%)]" />
             <div className="relative">
-              <div className="text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
+              <div className="text-[10px] uppercase tracking-[0.3em] text-[#B0BBC9]">
                 {j.d}
               </div>
               <h3 className="mt-4 text-xl font-semibold leading-snug">{j.t}</h3>
               <p className="mt-3 text-sm text-muted-foreground">{j.e}</p>
-              <div className="mt-6 inline-flex items-center gap-1 text-xs uppercase tracking-widest text-[oklch(0.88_0.10_90)]">
+              <div className="mt-6 inline-flex items-center gap-1 text-xs uppercase tracking-widest text-[#B0BBC9]">
                 Read essay <ArrowRight className="h-3 w-3" />
               </div>
             </div>
@@ -1451,7 +1314,7 @@ function FAQ() {
       <div className="grid lg:grid-cols-5 gap-5">
         <div className="lg:col-span-2">
           <div className="rounded-2xl glass-strong border-gradient p-6">
-            <div className="text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
+            <div className="text-[10px] uppercase tracking-[0.3em] text-[#B0BBC9]">
               Still curious?
             </div>
             <h3 className="mt-3 font-display text-3xl text-metallic">Ask me anything.</h3>
@@ -1460,7 +1323,7 @@ function FAQ() {
             </p>
             <Link
               to="/contact"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold bg-gradient-to-b from-[oklch(0.92_0.10_90)] to-[oklch(0.62_0.12_75)] text-[oklch(0.14_0.005_270)] shadow-[var(--shadow-gold)] hover:brightness-110"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold bg-gradient-to-b from-[#D5DCE5] to-[#45566A] text-[oklch(0.14_0.005_270)] shadow-[0_0_32px_-8px_rgba(220, 232, 245,0.55)] hover:brightness-110"
             >
               Book a call <ArrowRight className="h-4 w-4" />
             </Link>
@@ -1478,7 +1341,7 @@ function FAQ() {
                 transition={{ delay: i * 0.05 }}
                 className={`rounded-2xl border ${
                   isOpen
-                    ? "glass-strong border-[oklch(0.82_0.13_85_/_0.45)] shadow-[var(--shadow-gold)]"
+                    ? "glass-strong border-[rgba(220,232,245,0.45)] shadow-[0_0_32px_-8px_rgba(220, 232, 245,0.55)]"
                     : "glass border-white/5"
                 }`}
               >
@@ -1490,7 +1353,7 @@ function FAQ() {
                   <span className="font-semibold text-base md:text-lg">{it.q}</span>
                   <motion.span
                     animate={{ rotate: isOpen ? 45 : 0 }}
-                    className="shrink-0 h-8 w-8 rounded-full glass border-gradient inline-flex items-center justify-center text-[oklch(0.88_0.10_90)]"
+                    className="shrink-0 h-8 w-8 rounded-full glass border-gradient inline-flex items-center justify-center text-[#B0BBC9]"
                   >
                     <Plus className="h-4 w-4" />
                   </motion.span>
@@ -1558,7 +1421,7 @@ function BeyondCode() {
         <SectionHeader
           eyebrow="Beyond Code"
           title="Operator off-duty."
-          description="Eight years compounding social reach — and a serious gaming rotation that keeps the craft sharp."
+          description="Eight years compounding social reach and building digital presence."
         />
 
         {/* Social reach band — 3D tilted */}
@@ -1575,12 +1438,12 @@ function BeyondCode() {
             className="absolute inset-0 rounded-3xl pointer-events-none opacity-60"
             style={{
               background:
-                "radial-gradient(600px circle at 20% 0%, oklch(0.82 0.13 85 / 0.10), transparent 60%)",
+                "radial-gradient(600px circle at 20% 0%, rgba(220, 232, 245 / 0.10), transparent 60%)",
             }}
           />
           <div className="relative grid md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-5">
-              <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
+              <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-[#B0BBC9]">
                 <Share2 className="h-3.5 w-3.5" /> Social Media · 8+ Years
               </div>
               <h3 className="mt-4 font-display text-3xl md:text-4xl text-metallic leading-tight">
@@ -1603,7 +1466,7 @@ function BeyondCode() {
                   style={{ transformStyle: "preserve-3d", perspective: 800 }}
                   className="relative rounded-2xl glass border-gradient p-5 will-change-transform"
                 >
-                  <s.i className="h-5 w-5 text-[oklch(0.88_0.10_90)]" />
+                  <s.i className="h-5 w-5 text-[#B0BBC9]" />
                   <div className="mt-4 font-display text-3xl md:text-4xl text-metallic">
                     <SmartCount value={s.k} />
                   </div>
@@ -1615,27 +1478,6 @@ function BeyondCode() {
             </div>
           </div>
         </motion.div>
-
-        {/* Gaming rotation */}
-        <div className="flex items-end justify-between mb-8">
-          <div>
-            <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)]">
-              <Gamepad2 className="h-3.5 w-3.5" /> Hobbies · Gaming Rotation
-            </div>
-            <h3 className="mt-3 font-display text-3xl md:text-5xl text-metallic">
-              Currently in the rotation.
-            </h3>
-          </div>
-          <span className="hidden md:inline text-xs uppercase tracking-[0.3em] text-muted-foreground">
-            Always two campaigns deep
-          </span>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {games.map((g, i) => (
-            <GameCard key={g.name} {...g} index={i} />
-          ))}
-        </div>
       </Section>
     </section>
   );
@@ -1700,12 +1542,12 @@ function GameCard({
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
         style={{
           background:
-            "radial-gradient(500px circle at 50% 30%, oklch(0.88 0.10 90 / 0.18), transparent 60%)",
+            "radial-gradient(500px circle at 50% 30%, rgba(213, 220, 229, 0.18), transparent 60%)",
         }}
       />
 
       <div
-        className="absolute top-3 left-3 text-[9px] uppercase tracking-[0.3em] text-[oklch(0.88_0.10_90)] glass border-gradient rounded-full px-2.5 py-1"
+        className="absolute top-3 left-3 text-[9px] uppercase tracking-[0.3em] text-[#B0BBC9] glass border-gradient rounded-full px-2.5 py-1"
         style={{ transform: "translateZ(40px)" }}
       >
         #{String(index + 1).padStart(2, "0")}

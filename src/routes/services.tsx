@@ -82,8 +82,8 @@ export default function ServicesPage() {
               transition={{ delay: i * 0.07 }}
             >
               <TiltCard className="p-6 h-full">
-                <div className="relative h-12 w-12 rounded-xl bg-gradient-to-br from-[oklch(0.30_0.02_80)] to-[oklch(0.18_0.006_270)] inline-flex items-center justify-center border border-white/10 shadow-[var(--shadow-gold)]">
-                  <s.i className="h-5 w-5 text-[oklch(0.88_0.10_90)]" />
+                <div className="relative h-12 w-12 rounded-xl bg-gradient-to-br from-[oklch(0.30_0.02_80)] to-[oklch(0.18_0.006_270)] inline-flex items-center justify-center border border-white/10 shadow-[0_0_32px_-8px_rgba(220, 232, 245,0.55)]">
+                  <s.i className="h-5 w-5 text-[#B0BBC9]" />
                 </div>
                 <h3 className="mt-5 text-xl font-semibold">{s.t}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
