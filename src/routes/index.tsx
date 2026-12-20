@@ -41,7 +41,7 @@ import { Section, SectionHeader } from "@/components/site/Section";
 import { ProfessionalExperience } from "@/components/site/ProfessionalExperience";
 import { TiltCard } from "@/components/site/TiltCard";
 import { CountUp, SmartCount } from "@/components/site/CountUp";
-import heroPortrait from "@/assets/zeeshan-hero-new.jpg_0f6fd972_2K.png";
+import heroPortrait from "@/assets/zeeshan-hero-new.webp";
 import imgProgmize from "@/assets/project-aurum.jpg";
 import imgSentax from "@/assets/project-helix.jpg";
 import imgAi from "@/assets/project-lumen.jpg";
