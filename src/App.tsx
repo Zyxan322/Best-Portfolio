@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "react-helmet-async";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
-import { AuroraBackground } from "@/components/site/AuroraBackground";
+import { GlobalAurora } from "@/components/site/GlobalAurora";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 
@@ -24,7 +24,7 @@ export default function App() {
   return (
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
-        <AuroraBackground />
+        <GlobalAurora />
         <SmoothScroll />
         <ScrollProgress />
         <Navbar />

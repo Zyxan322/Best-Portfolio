@@ -69,7 +69,7 @@ import gameWitcher from "@/assets/game-witcher.jpg";
 
 export default function Home() {
   return (
-    <>
+    <main id="main">
       <Helmet>
         <title>Muhammad Zeeshan — AI & Machine Learning Engineer | Frontend Developer</title>
         <meta
@@ -99,7 +99,7 @@ export default function Home() {
       <FAQ />
       <BeyondCode />
       <CTA />
-    </>
+    </main>
   );
 }
 
@@ -197,10 +197,6 @@ function Hero() {
               className="h-full w-full object-cover object-top [filter:brightness(1.12)_contrast(1.06)_saturate(1.05)]"
               fetchPriority="high"
             />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#080B10]/75 via-transparent to-transparent"
-            />
           </motion.div>
 
           {/* Editorial Headline & Copy overlapping lower third */}
@@ -233,13 +229,15 @@ function Hero() {
               transition={{ duration: 0.75, delay: 0.5 }}
               className="mt-7 flex flex-wrap items-center justify-center gap-3"
             >
-              <Link
-                to="/projects"
+              <a
+                href="https://www.behance.net/zyxan_official"
+                target="_blank"
+                rel="noreferrer"
                 className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-3 text-sm font-semibold tracking-tight bg-gradient-to-b from-[#45566A] to-[#263342] text-[#F8FAFC] border border-[rgba(220,232,245,0.28)] shadow-[0_8px_28px_-8px_rgba(17,25,35,0.85),inset_0_1px_0_rgba(255,255,255,0.22)] hover:border-[rgba(220,232,245,0.5)] hover:-translate-y-0.5 transition-all"
               >
                 Explore My Work
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
+              </a>
               <Link
                 to="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold bg-white/[0.055] text-[#F8FAFC] border border-[rgba(220,232,245,0.14)] backdrop-blur-md hover:border-[rgba(220,232,245,0.35)] hover:bg-white/[0.09] hover:-translate-y-0.5 transition-all"

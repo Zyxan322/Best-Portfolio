@@ -1,0 +1,45 @@
+:root {
+  --navy-deep: #080a0f;
+  --navy-mid: #10141d;
+}
+
+html,
+body {
+  background-color: #080a0f;
+}
+
+body {
+  isolation: isolate;
+}
+
+.global-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  background: radial-gradient(130% 110% at 50% 50%, #10141d 0%, #080a0f 100%);
+}
+
+.global-aurora__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+  transform: translateZ(0);
+}
+
+/* The source app places page content above the fixed background. */
+#main {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .global-aurora__canvas {
+    will-change: auto;
+  }
+}
